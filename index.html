@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Eternal Love 🌸</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Dancing+Script:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Dancing+Script:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap');
+        
+        :root {
+            --pink: #ff9ed8;
+            --purple: #c084fc;
+        }
+        
+        body {
+            font-family: 'Noto Sans JP', system-ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .letter-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Falling petals */
+        .petal {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.85;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-120vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(120vh) rotate(1080deg);
+            }
+        }
+        
+        /* Anime sparkle */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #fff, 0 0 20px #ff9ed8;
+            animation: sparkle-anim 1.2s linear infinite;
+        }
+        
+        @keyframes sparkle-anim {
+            0% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: scale(1.8); }
+        }
+        
+        /* Panda float */
+        .panda-float {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .panda-float:hover {
+            transform: translateY(-20px) scale(1.15) rotate(8deg) !important;
+        }
+        
+        /* Heart cursor */
+        body {
+            cursor: url('https://cdn-icons-png.flaticon.com/512/833/833472.png') 16 16, auto;
+        }
+        
+        /* Paper texture for letter */
+        .letter-paper {
+            background: 
+                linear-gradient(#fff 1px, transparent 1px),
+                linear-gradient(90deg, #fff 1px, transparent 1px);
+            background-size: 30px 30px;
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.08),
+                        0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+        
+        /* Glow button */
+        .glow-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glow-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transform: skewX(-25deg);
+            animation: shine 4s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-150%) skewX(-25deg); }
+            100% { transform: translateX(300%) skewX(-25deg); }
+        }
+    </style>
+</head>
+<body class="bg-[#fff0f5] text-gray-800 overflow-x-hidden">
+    <!-- NAV -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-lg border-b border-pink-200">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-pink-500 rounded-2xl flex items-center justify-center text-white text-2xl">🐼</div>
+                <span class="title-font text-3xl text-pink-600 tracking-widest">AROhi ♥ ANAS</span>
+            </div>
+            <div class="hidden md:flex items-center gap-10 text-lg">
+                <a href="#hero" class="hover:text-pink-500 transition">Home</a>
+                <a href="#letter" class="hover:text-pink-500 transition">My Letter</a>
+                <a href="#memories" class="hover:text-pink-500 transition">Our Story</a>
+                <a href="#pandas" class="hover:text-pink-500 transition">Panda World</a>
+            </div>
+            <button onclick="playMusic()" 
+                    class="px-6 py-2.5 bg-pink-500 hover:bg-pink-600 text-white rounded-3xl flex items-center gap-2 transition shadow-lg">
+                <i class="fa-solid fa-music"></i>
+                <span id="music-text">Play Our Song</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="min-h-screen relative flex items-center justify-center overflow-hidden">
+        <!-- Background gradient + subtle anime sky -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#ffe4f0] via-[#f3e8ff] to-[#e0f2fe]"></div>
+        
+        <!-- Falling petals container -->
+        <div id="petals-container" class="absolute inset-0 pointer-events-none z-10"></div>
+        
+        <!-- Sparkles -->
+        <div id="sparkles" class="absolute inset-0 pointer-events-none z-20"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-30 pt-20">
+            <!-- Anime-style header -->
+            <div class="mb-8 flex justify-center">
+                <div class="inline-flex items-center gap-4 bg-white/80 backdrop-blur-xl px-10 py-4 rounded-3xl border border-pink-200 shadow-xl">
+                    <span class="text-6xl">🌸</span>
+                    <span class="title-font text-[4.5rem] leading-none text-pink-600 tracking-[-2px]">My Love</span>
+                    <span class="text-6xl">🌸</span>
+                </div>
+            </div>
+            
+            <h1 class="title-font text-[6.5rem] md:text-[9rem] leading-[0.85] text-transparent bg-clip-text bg-gradient-to-br from-pink-500 via-purple-500 to-pink-600 font-black tracking-[-4px]">
+                WILL YOU BE<br>MY VALENTINE?
+            </h1>
+            
+            <p class="mt-6 text-3xl md:text-4xl text-purple-600 font-light tracking-wide">
+                Forever starts with you, <span class="font-semibold text-pink-600">Arohi</span>
+            </p>
+            
+            <!-- Big YES button -->
+            <div class="mt-16">
+                <button onclick="sayYes()" 
+                        class="glow-btn group relative px-20 py-8 text-5xl font-bold bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-[4rem] shadow-[0_35px_60px_-15px_rgb(236,72,153)] hover:shadow-[0_50px_70px_-15px_rgb(168,85,247)] transition-all duration-300 hover:scale-110 active:scale-95">
+                    <span class="relative z-10 flex items-center gap-6">
+                        YES, MY LOVE 💖
+                        <span class="text-6xl group-active:rotate-12 transition">🐼</span>
+                    </span>
+                </button>
+            </div>
+            
+            <div class="mt-12 text-sm uppercase tracking-[4px] text-pink-400 font-medium flex items-center justify-center gap-8">
+                <div class="h-px w-16 bg-pink-200"></div>
+                SCROLL FOR MORE MAGIC
+                <div class="h-px w-16 bg-pink-200"></div>
+            </div>
+        </div>
+        
+        <!-- Bottom fade -->
+        <div class="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#fff0f5] to-transparent z-20"></div>
+        
+        <!-- Floating hearts -->
+        <div class="absolute bottom-12 left-12 text-6xl opacity-30 animate-bounce" style="animation-delay: 0.3s">💕</div>
+        <div class="absolute bottom-20 right-16 text-7xl opacity-30 animate-bounce" style="animation-delay: 1.2s">🌷</div>
+    </section>
+
+    <!-- LOVE LETTER -->
+    <section id="letter" class="py-24 bg-white relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="flex justify-center mb-8">
+                <div class="px-8 py-3 bg-pink-100 rounded-3xl text-pink-600 font-medium flex items-center gap-3 shadow-inner">
+                    <i class="fa-solid fa-envelope text-2xl"></i>
+                    <span class="tracking-widest text-lg">A LOVE LETTER FROM YOUR PANDA</span>
+                </div>
+            </div>
+            
+            <div class="letter-paper bg-[#fffaf0] p-16 md:p-20 rounded-3xl border-8 border-[#f8e4d8] relative">
+                <!-- Seal -->
+                <div class="absolute -top-6 right-8 w-20 h-20 bg-red-500 rounded-full flex items-center justify-center shadow-lg border-4 border-white">
+                    <span class="text-white text-4xl">💌</span>
+                </div>
+                
+                <div id="letter-text" class="letter-font text-[1.35rem] leading-relaxed text-gray-700 max-w-prose mx-auto">
+                    <p class="mb-6">My dearest Arohi,</p>
+                    
+                    <p class="mb-6">From the very first time I saw your smile, I knew my heart had found its home. Every moment with you feels like a beautiful anime scene — soft lighting, cherry blossoms falling, and my heart beating louder than any soundtrack.</p>
+                    
+                    <p class="mb-6">You are my peace, my chaos, my everything. The way you laugh at my silly jokes, the way you hold my hand a little tighter when we walk, the way your eyes light up when you talk about the things you love... I fall in love with you all over again every single day.</p>
+                    
+                    <p class="mb-6">You make ordinary days feel like festivals. You make me want to be a better man. You are the reason I believe in soulmates, in forever, in magic.</p>
+                    
+                    <p class="mb-10">So on this Valentine's Day, and every day after, I want the whole world to know — you are the most special, precious, irreplaceable person in my universe.</p>
+                    
+                    <p class="text-right text-2xl text-pink-600 font-light">Will you be my Valentine... forever?</p>
+                    <p class="text-right mt-8 text-xl">With all the love in my heart,<br><span class="font-semibold">Anas 🐼</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMORIES -->
+    <section id="memories" class="py-24 bg-gradient-to-b from-pink-50 to-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-center title-font text-6xl text-pink-600 mb-4">Our Little Anime</h2>
+            <p class="text-center text-xl text-purple-500 mb-16">Every frame is my favorite</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Memory cards -->
+                <div class="group relative overflow-hidden rounded-3xl aspect-square shadow-xl">
+                    <img src="https://picsum.photos/id/1015/600/600" alt="Memory 1" class="w-full h-full object-cover transition-all group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-white text-sm">First date under the stars</p>
+                            <p class="text-pink-300 text-xs">01.03.2024</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-3xl aspect-square shadow-xl">
+                    <img src="https://picsum.photos/id/133/600/600" alt="Memory 2" class="w-full h-full object-cover transition-all group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-white text-sm">Our first "I love you"</p>
+                            <p class="text-pink-300 text-xs">15.06.2024</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-3xl aspect-square shadow-xl">
+                    <img src="https://picsum.photos/id/201/600/600" alt="Memory 3" class="w-full h-full object-cover transition-all group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-white text-sm">Rainy day cuddles</p>
+                            <p class="text-pink-300 text-xs">09.11.2024</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-3xl aspect-square shadow-xl">
+                    <img src="https://picsum.photos/id/251/600/600" alt="Memory 4" class="w-full h-full object-cover transition-all group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                        <div>
+                            <p class="text-white text-sm">You in my hoodie 🥹</p>
+                            <p class="text-pink-300 text-xs">14.02.2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANDA WORLD -->
+    <section id="pandas" class="py-24 bg-[#1a1625] text-white relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-center gap-6 mb-16">
+                <div class="text-6xl">🐼</div>
+                <h2 class="title-font text-7xl text-center">Welcome to Panda Paradise</h2>
+                <div class="text-6xl">🐼</div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Panda 1 -->
+                <div onclick="pandaClick(1)" class="panda-float bg-white/10 backdrop-blur-xl rounded-3xl p-6 text-center cursor-pointer border border-white/20 hover:border-pink-400 transition-all">
+                    <div class="text-8xl mb-6">🐼</div>
+                    <p class="text-2xl font-medium">Chubby</p>
+                    <p class="text-pink-300 text-sm mt-1">“You make my heart do backflips like in anime”</p>
+                </div>
+                
+                <!-- Panda 2 -->
+                <div onclick="pandaClick(2)" class="panda-float bg-white/10 backdrop-blur-xl rounded-3xl p-6 text-center cursor-pointer border border-white/20 hover:border-pink-400 transition-all">
+                    <div class="text-8xl mb-6">🧸</div>
+                    <p class="text-2xl font-medium">Fluffy</p>
+                    <p class="text-pink-300 text-sm mt-1">“I’d share my bamboo with you forever”</p>
+                </div>
+                
+                <!-- Panda 3 -->
+                <div onclick="pandaClick(3)" class="panda-float bg-white/10 backdrop-blur-xl rounded-3xl p-6 text-center cursor-pointer border border-white/20 hover:border-pink-400 transition-all">
+                    <div class="text-8xl mb-6">🐨</div>
+                    <p class="text-2xl font-medium">Dreamy</p>
+                    <p class="text-pink-300 text-sm mt-1">“Every night I dream of us in a flower field”</p>
+                </div>
+                
+                <!-- Panda 4 -->
+                <div onclick="pandaClick(4)" class="panda-float bg-white/10 backdrop-blur-xl rounded-3xl p-6 text-center cursor-pointer border border-white/20 hover:border-pink-400 transition-all">
+                    <div class="text-8xl mb-6">🐼</div>
+                    <p class="text-2xl font-medium">Lucky</p>
+                    <p class="text-pink-300 text-sm mt-1">“You are my lucky charm, my everything”</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating pandas in background -->
+        <div class="absolute top-12 left-12 text-9xl opacity-10 pointer-events-none">🐼</div>
+        <div class="absolute bottom-20 right-20 text-8xl opacity-10 pointer-events-none rotate-12">🧸</div>
+    </section>
+
+    <!-- FINAL YES -->
+    <section class="py-32 bg-gradient-to-br from-pink-500 to-purple-600 text-white relative">
+        <div class="max-w-3xl mx-auto text-center px-6">
+            <h2 class="title-font text-7xl mb-8 leading-none">So... what do you say?</h2>
+            <button onclick="finalYes()" 
+                    class="text-6xl px-16 py-8 bg-white text-pink-600 rounded-3xl font-bold shadow-2xl hover:bg-pink-100 transition-all active:scale-95 flex items-center gap-8 mx-auto">
+                I’M YOURS FOREVER 💍
+            </button>
+            <p class="mt-10 text-lg opacity-90">Made with endless love by Anas for the girl who owns his whole heart 🌸</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1a1625] text-white/60 py-12 text-center text-sm">
+        <p>© 2026 Anas &amp; Arohi — This website runs on pure love and too much caffeine</p>
+        <p class="mt-3">Hosted with ❤️ on GitHub Pages</p>
+    </footer>
+
+    <!-- MUSIC -->
+    <audio id="bg-music" loop>
+        <!-- Replace with your song URL (mp3) -->
+        <source src="https://assets.mixkit.co/music/preview/123/123.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
